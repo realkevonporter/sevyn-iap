@@ -1,0 +1,18 @@
+[Unit]
+Description=Sevyn IAP (Stripe/PayPal in-app purchases for SevynOS)
+After=network.target
+
+[Service]
+User=sevyn-iap
+WorkingDirectory=/opt/sevyn-iap
+EnvironmentFile=/opt/sevyn-iap/.env
+ExecStart=/usr/bin/node src/server.js
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/sevyn-iap/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
